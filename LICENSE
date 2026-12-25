@@ -1,0 +1,19 @@
+avr-spectrum-display
+
+Copyright (c) 2009 HUNTERHOUSE (Adam Kędzierski) and MANEKINEN (Paweł Kisielewski):
+original BASCOM program, "audio spectrum analyzer 20*4 - V2"
+http://diy.elektroda.eu/analizator-widma-v2
+
+Copyright (c) 2026 Arpad Boros: C rewrite
+
+The terms of the original program apply to this one too:
+
+- Any modifications are allowed.
+- The names of the authors must be kept, in this file and in the header of main.c.
+- Any use in commercial or profit-making purposes is prohibited.
+
+The software is provided "as is", without warranty of any kind. The authors are not
+liable for any damage arising from its use.
+
+protocol.h is also part of avr-amp-controller, and may be used under the MIT license
+of that project.
