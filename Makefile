@@ -32,9 +32,13 @@ size: $(BUILD)/$(TARGET).elf
 flash: $(BUILD)/$(TARGET).hex
 	avrdude -p $(MCU) -c $(PROGRAMMER) -U flash:w:$<:i
 
+# Runs the program in a simulator, see the README
+test: $(BUILD)/$(TARGET).hex
+	$(MAKE) -C test
+
 clean:
-	rm -rf $(BUILD)
+	rm -rf $(BUILD) test/build
 
 -include $(OBJS:.o=.d)
 
-.PHONY: all size flash clean
+.PHONY: all size flash test clean

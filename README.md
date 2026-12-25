@@ -133,9 +133,25 @@ Requires `avr-gcc`, `avr-libc` and `make`, and `avrdude` for flashing.
 ```
 make         # builds build/avr-spectrum-display.hex
 make flash   # writes it with a USBasp programmer
+make test    # runs the tests, see below
 ```
 
 It uses about 60% of the flash.
+
+## Tests
+
+`make test` runs the compiled program in [simavr](https://github.com/buserror/simavr),
+without any hardware, in a few seconds. It needs the packages `simavr` and
+`libsimavr-dev`. A wrong behavior is shown as `FAILED`.
+
+`test/test_display.c` contains the tests, with a model of the LCD,
+sine waves on the audio inputs and a serial transmitter. `test/sim.c`
+runs the simulated ATmega8 and corrects some errors of simavr 1.6; the same file is
+used by both projects. To add a test, write a `test_...()` function, add it to
+`tests[]`, and its number to `TESTS` in `test/Makefile`.
+
+The models are simplified: the electrical behavior, the noise and the contact bounce
+can only be tested on the hardware.
 
 ## License
 
